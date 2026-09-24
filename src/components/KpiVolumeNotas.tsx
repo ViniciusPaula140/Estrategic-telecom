@@ -7,6 +7,7 @@ import {
   ChevronsUpDown,
   ClipboardCheck,
   FilterX,
+  Percent,
   X,
   XCircle,
 } from "lucide-react";
@@ -205,6 +206,15 @@ function mesLabel(mes: number): string {
 
 function formatQuantidade(n: number): string {
   return n.toLocaleString("pt-BR");
+}
+
+function formatPercentualPerdas(improdutivas: number, total: number): string {
+  if (total <= 0) return "0%";
+  const pct = (improdutivas / total) * 100;
+  return `${pct.toLocaleString("pt-BR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}%`;
 }
 
 function labelCompetencia(ym: number): string {
@@ -947,7 +957,7 @@ export function KpiVolumeNotas() {
         </p>
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <div className="rounded-xl border border-gray-200 bg-white p-5">
               <div className="flex items-center gap-2">
                 <ClipboardCheck className="h-5 w-5 shrink-0 text-blue-600" />
@@ -979,6 +989,17 @@ export function KpiVolumeNotas() {
               </div>
               <div className="mt-3 text-3xl font-bold text-red-600">
                 {formatQuantidade(totais.improdutivas)}
+              </div>
+            </div>
+            <div className="rounded-xl border border-gray-200 bg-white p-5">
+              <div className="flex items-center gap-2">
+                <Percent className="h-5 w-5 shrink-0 text-orange-600" />
+                <span className="text-sm font-medium text-muted-foreground">
+                  Perdas
+                </span>
+              </div>
+              <div className="mt-3 text-3xl font-bold text-orange-700">
+                {formatPercentualPerdas(totais.improdutivas, totais.total)}
               </div>
             </div>
           </div>
